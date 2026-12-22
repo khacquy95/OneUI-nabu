@@ -31,9 +31,10 @@ jobs:
           sudo cp /tmp/erofs-utils/build/src/extract/extract.erofs /usr/local/bin/
           sudo chmod +x /usr/local/bin/extract.erofs
           rm -rf /tmp/erofs-utils
-          sudo apt-get install -y lpmake || sudo apt-get install -y android-liblp || true
-          if ! command -v lpmake >/dev/null; then gh repo clone sekaiacg/android-tools /tmp/at -- --recursive --depth=1 && cmake -S /tmp/at -B /tmp/at/build -G Ninja && ninja -C /tmp/at/build lpmake && sudo cp /tmp/at/build/lpmake /usr/local/bin/ && rm -rf /tmp/at; fi
+          gh repo clone Rprop/aosp15_partition_tools /tmp/lpmake -- --depth=1
+          sudo cp /tmp/lpmake/linux_glibc_x86_64/lpmake /usr/local/bin/
           sudo chmod +x /usr/local/bin/lpmake
+          rm -rf /tmp/lpmake
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
