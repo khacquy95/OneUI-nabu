@@ -16,7 +16,7 @@ jobs:
       - name: 2. Tải mã nguồn galaxy-nabu
         uses: actions/checkout@v4
 
-            - name: 3. Cài đặt gói công cụ bổ trợ
+      - name: 3. Cài đặt gói công cụ bổ trợ
         run: |
           sudo apt-get update
           sudo apt-get install -y p7zip-full curl wget python3 erofs-utils android-sdk-libsparse-utils cpio lz4 zstd unzip build-essential cmake ninja-build zlib1g-dev liblz4-dev libzstd-dev uuid-dev
@@ -25,7 +25,7 @@ jobs:
           sudo mv payload-dumper-go /usr/local/bin/
           sudo chmod +x /usr/local/bin/payload-dumper-go
           rm -f payload-dumper-go_*_linux_amd64.tar.gz
-          git clone --depth=1 https://github.com /tmp/erofs-utils
+          gh repo clone sekaiacg/erofs-utils /tmp/erofs-utils -- --depth=1
           cmake -S /tmp/erofs-utils -B /tmp/erofs-utils/build -G Ninja
           ninja -C /tmp/erofs-utils/build
           sudo cp /tmp/erofs-utils/build/extract.erofs /usr/local/bin/
