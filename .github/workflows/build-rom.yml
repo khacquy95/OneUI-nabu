@@ -28,7 +28,7 @@ jobs:
           gh repo clone sekaiacg/erofs-utils /tmp/erofs-utils -- --recursive --depth=1
           CC=clang CXX=clang++ cmake -S /tmp/erofs-utils -B /tmp/erofs-utils/build -G Ninja
           ninja -C /tmp/erofs-utils/build
-          sudo cp /tmp/erofs-utils/build/extract.erofs /usr/local/bin/
+          sudo cp /tmp/erofs-utils/build/src/extract/extract.erofs /usr/local/bin/
           sudo chmod +x /usr/local/bin/extract.erofs
           rm -rf /tmp/erofs-utils
         env:
