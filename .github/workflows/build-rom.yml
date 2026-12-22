@@ -44,14 +44,20 @@ jobs:
           sed -i 's/-o "$dst_dir"/-o "$EXT_DIR"/g' scripts/unpack-partitions.sh
           TERM=xterm-256color ./build.sh
 
-      - name: 5. Tải file ROM thành phẩm lên mục Releases
+      - name: 5. Chia nhỏ file ROM dưới 2GB và tải lên Releases
+        run: |
+          cd out
+          for f in *.zip; do split -b 1900M "$f" "${f}.part"; rm -f "$f"; done
+
+      - name: 6. Đẩy các phần file ROM lên mục Releases
         uses: softprops/action-gh-release@v2
         if: success()
         with:
           tag_name: v1.0.0-build-${{ github.run_number }}
           name: One UI 9.0 Nabu (Build #${{ github.run_number }})
           files: |
-            out/*.zip
+            out/*.zip.part*
             out/SHA256SUMS
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
