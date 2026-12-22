@@ -24,7 +24,7 @@ jobs:
       - name: 4. Chạy lệnh Build ROM của tác giả
         run: |
           chmod +x build.sh
-          POWDER_BLUE="" ./build.sh
+          TERM=xterm-256color ./build.sh
 
       - name: 5. Tải file ROM thành phẩm lên mục Releases
         uses: softprops/action-gh-release@v2
