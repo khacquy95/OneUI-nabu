@@ -31,10 +31,8 @@ jobs:
           sudo cp /tmp/erofs-utils/build/src/extract/extract.erofs /usr/local/bin/
           sudo chmod +x /usr/local/bin/extract.erofs
           rm -rf /tmp/erofs-utils
-          sudo apt-get install -y android-sdk-platform-tools-common || true
-          gh release download -R Longevity-Lab/android-tools -p "*linux*" -D /tmp/lpmake || gh release download -R nmeum/android-tools -p "*linux*" -D /tmp/lpmake || true
-          sudo find /tmp/lpmake /usr -name "lpmake" -type f -exec cp {} /usr/local/bin/lpmake \; 2>/dev/null || true
-          if ! command -v lpmake >/dev/null; then gh repo clone ravindu644/Android-Kitchen /tmp/ak -- --depth=1 --filter=blob:none --sparse && git -C /tmp/ak sparse-checkout set bin/linux/x86_64 && sudo cp /tmp/ak/bin/linux/x86_64/lpmake /usr/local/bin/ && rm -rf /tmp/ak; fi
+          sudo apt-get install -y lpmake || sudo apt-get install -y android-liblp || true
+          if ! command -v lpmake >/dev/null; then gh repo clone sekaiacg/android-tools /tmp/at -- --recursive --depth=1 && cmake -S /tmp/at -B /tmp/at/build -G Ninja && ninja -C /tmp/at/build lpmake && sudo cp /tmp/at/build/lpmake /usr/local/bin/ && rm -rf /tmp/at; fi
           sudo chmod +x /usr/local/bin/lpmake
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
