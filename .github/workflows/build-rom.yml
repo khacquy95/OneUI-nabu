@@ -1,0 +1,39 @@
+name: Build One UI 9.0 Nabu
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Dọn dẹp ổ cứng máy ảo (Giải phóng ~50GB)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force
+          df -h
+
+      - name: 2. Tải mã nguồn galaxy-nabu
+        uses: actions/checkout@v4
+
+      - name: 3. Cài đặt gói công cụ bổ trợ
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full curl wget python3 erofs-utils android-sdk-libsparse-utils cpio lz4 zstd
+
+      - name: 4. Chạy lệnh Build ROM của tác giả
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: 5. Tải file ROM thành phẩm lên mục Releases
+        uses: softprops/action-gh-release@v2
+        if: success()
+        with:
+          tag_name: v1.0.0-build-${{ github.run_number }}
+          name: One UI 9.0 Nabu (Build #${{ github.run_number }})
+          files: |
+            out/*.zip
+            out/SHA256SUMS
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
