@@ -31,6 +31,10 @@ jobs:
           sudo cp /tmp/erofs-utils/build/src/extract/extract.erofs /usr/local/bin/
           sudo chmod +x /usr/local/bin/extract.erofs
           rm -rf /tmp/erofs-utils
+          gh repo clone affggh/lpmake_prebuilt /tmp/lpmake -- --depth=1
+          sudo cp /tmp/lpmake/linux-x86_64/lpmake /usr/local/bin/ || sudo cp $(find /tmp/lpmake -name "lpmake" | head -n 1) /usr/local/bin/
+          sudo chmod +x /usr/local/bin/lpmake
+          rm -rf /tmp/lpmake
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
