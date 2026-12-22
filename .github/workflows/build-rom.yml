@@ -20,7 +20,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y p7zip-full curl wget python3 erofs-utils android-sdk-libsparse-utils cpio lz4 zstd
-          wget -q https://github.com
+          curl -sL https://github.com | grep "linux_amd64.tar.gz" | cut -d '"' -f 4 | wget -qi - -O payload-dumper-go_1.2.2_linux_amd64.tar.gz
           tar -xzf payload-dumper-go_1.2.2_linux_amd64.tar.gz payload-dumper-go
           sudo mv payload-dumper-go /usr/local/bin/
           sudo chmod +x /usr/local/bin/payload-dumper-go
