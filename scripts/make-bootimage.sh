@@ -78,6 +78,11 @@ fi
 eval python3 "${MKBOOT_DIR}/mkbootimg.py" $(cat "${TMP_BOOT}/args.txt") --output "$OUT_IMG"
 truncate -s "$(stat -c %s "$BASE_BOOT")" "$OUT_IMG"
 
+if [ -f "${ROOT_DIR}/prebuilt/vendor_boot.img" ]; then
+  print_info "Using prebuilt vendor_boot.img"
+  cp -f "${ROOT_DIR}/prebuilt/vendor_boot.img" "${OUT_DIR}/vendor_boot.img"
+fi
+
 for opt in dtbo.img vbmeta_system.img vendor_boot.img; do
   [ -f "${BASE_DIR}/${opt}" ] && [ ! -f "${OUT_DIR}/${opt}" ] && cp -f "${BASE_DIR}/${opt}" "${OUT_DIR}/${opt}"
 done
