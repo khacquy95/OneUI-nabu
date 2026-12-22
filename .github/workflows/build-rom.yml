@@ -37,6 +37,7 @@ jobs:
       - name: 4. Chạy lệnh Build ROM của tác giả
         run: |
           chmod +x build.sh
+          sed -i 's/-o "$dst_dir"/-o "$EXT_DIR"/g' scripts/unpack-partitions.sh
           TERM=xterm-256color ./build.sh
 
       - name: 5. Tải file ROM thành phẩm lên mục Releases
