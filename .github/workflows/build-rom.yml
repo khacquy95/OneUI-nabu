@@ -19,12 +19,17 @@ jobs:
       - name: 3. Cài đặt gói công cụ bổ trợ
         run: |
           sudo apt-get update
-          sudo apt-get install -y p7zip-full curl wget python3 erofs-utils android-sdk-libsparse-utils cpio lz4 zstd
+          sudo apt-get install -y p7zip-full curl wget python3 erofs-utils android-sdk-libsparse-utils cpio lz4 zstd unzip
           gh release download -R ssut/payload-dumper-go -p "*linux_amd64.tar.gz"
           tar -xzf payload-dumper-go_*_linux_amd64.tar.gz payload-dumper-go
           sudo mv payload-dumper-go /usr/local/bin/
           sudo chmod +x /usr/local/bin/payload-dumper-go
           rm -f payload-dumper-go_*_linux_amd64.tar.gz
+          gh release download -R sekaiacg/erofs-utils -p "*linux-x86_64.zip"
+          unzip -o erofs-utils-*-linux-x86_64.zip
+          sudo mv extract.erofs /usr/local/bin/
+          sudo chmod +x /usr/local/bin/extract.erofs
+          rm -f erofs-utils-*-linux-x86_64.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
