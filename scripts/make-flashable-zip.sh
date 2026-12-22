@@ -29,7 +29,11 @@ mkdir -p "${ZIP_WORK}/META-INF/com/google/android" "${ZIP_WORK}/images"
 cp -f "${OUT_DIR}/super.img" "${ZIP_WORK}/images/super.img"
 cp -f "${OUT_DIR}/boot.img"  "${ZIP_WORK}/images/boot.img"
 
-for opt in dtbo.img vbmeta_system.img vendor_boot.img; do
+if [ -f "${ROOT_DIR}/prebuilt/vendor_boot.img" ]; then
+  cp -f "${ROOT_DIR}/prebuilt/vendor_boot.img" "${ZIP_WORK}/images/vendor_boot.img"
+fi
+
+for opt in dtbo.img vbmeta_system.img; do
   if [ -f "${OUT_DIR}/${opt}" ]; then
     cp -f "${OUT_DIR}/${opt}" "${ZIP_WORK}/images/${opt}"
   elif [ -f "${BASE_DIR}/${opt}" ]; then
