@@ -31,8 +31,9 @@ jobs:
           sudo cp /tmp/erofs-utils/build/src/extract/extract.erofs /usr/local/bin/
           sudo chmod +x /usr/local/bin/extract.erofs
           rm -rf /tmp/erofs-utils
-          gh repo clone affggh/lpmake_prebuilt /tmp/lpmake -- --depth=1
-          sudo cp /tmp/lpmake/linux-x86_64/lpmake /usr/local/bin/ || sudo cp $(find /tmp/lpmake -name "lpmake" | head -n 1) /usr/local/bin/
+          gh repo clone LineageOS/android_prebuilts_tools-lineage /tmp/lpmake -- --depth=1 --filter=blob:none --sparse
+          git -C /tmp/lpmake sparse-checkout set linux-x86/bin
+          sudo cp /tmp/lpmake/linux-x86/bin/lpmake /usr/local/bin/
           sudo chmod +x /usr/local/bin/lpmake
           rm -rf /tmp/lpmake
         env:
