@@ -6,7 +6,7 @@ ROOT_DIR="$(cd "$(dirname "$(realpath "$0")")/.." && pwd)"
 SRC_PRIV="${ROOT_DIR}/patches/system/priv-app"
 DST_PRIV="${EXT_DIR}/system_a/system/priv-app"
 
-for app in MCFDeviceSync SamsungMultiConnectivity; do
+for app in MCFDeviceSync SamsungMultiConnectivity SCPMAgent; do
   if [ -d "${SRC_PRIV}/${app}" ] && [ -d "${DST_PRIV}" ]; then
     rm -rf "${DST_PRIV:?}/${app}"
     cp -a "${SRC_PRIV}/${app}" "${DST_PRIV}/"

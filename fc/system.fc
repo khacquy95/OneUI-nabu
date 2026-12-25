@@ -6371,3 +6371,5 @@
 /system/priv\-app/MCFDeviceSync/MCFDeviceSync\.apk u:object_r:system_file:s0
 /system/priv\-app/SamsungMultiConnectivity u:object_r:system_file:s0
 /system/priv\-app/SamsungMultiConnectivity/SamsungMultiConnectivity\.apk u:object_r:system_file:s0
+/system/priv\-app/SCPMAgent u:object_r:system_file:s0
+/system/priv\-app/SCPMAgent/SCPMAgent\.apk u:object_r:system_file:s0
