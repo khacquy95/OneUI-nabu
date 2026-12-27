@@ -6605,3 +6605,6 @@
 /system/priv\-app/TaskEdgePanel_v3\.2/TaskEdgePanel_v3\.2\.apk u:object_r:system_file:s0
 /system/priv\-app/YourPhone_P1_5 u:object_r:system_file:s0
 /system/priv\-app/YourPhone_P1_5/YourPhone_P1_5\.apk u:object_r:system_file:s0
+/system/bin/nabu_audio_restart\.sh u:object_r:system_file:s0
+/system/etc/init/nabu_audio_restart\.rc u:object_r:system_file:s0
+/system/etc/init/bsd\.rc u:object_r:system_file:s0

@@ -1,0 +1,3 @@
+ro.vendor.dolby.dax.version=DAX3_3.8.5.12_r1
+ro.vendor.audio.dolby.dax.support=true
+ro.vendor.audio.dolby.surround.enable=true
