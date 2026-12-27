@@ -1,0 +1,133 @@
+# Restored One UI 8.0 System Applications
+
+These applications were originally extracted from the One UI 8.0 GSI and tracked as APKs in commits `52e93e1`, `b3eec3b`, `49ba02c`, and `d4a55af`.
+
+They have been removed from Git history tracking and **baked directly into `system_a.img`** inside the prebuilt package:
+
+- **Package:** `os-oneui-erofs-20261227.zip`
+- **Google Drive ID:** `1xXpvhIFLG9WmJsPGIPZXJq4HqD9oACNE`
+- **Target paths inside `system_a.img`:**
+  - `/system/app/<AppName>/` (permissions `0755` dir, `0644` files)
+  - `/system/priv-app/<AppName>/` (permissions `0755` dir, `0644` files)
+- **SELinux contexts:** applied via `fc/system.fc` during `mkfs.erofs`
+- **Related XMLs & patch script:** kept in Git under `patches/system/etc/` and `patches/95_restore_mcf_multicontrol.sh`
+
+## Included `/system/app/` entries
+- `/system/app/AASAservice/AASAservice.apk`
+- `/system/app/AllShareAware/AllShareAware.apk`
+- `/system/app/AllshareMediaShare/AllshareMediaShare.apk`
+- `/system/app/BasicDreams/BasicDreams.apk`
+- `/system/app/BBCAgent/BBCAgent.apk`
+- `/system/app/BGMProvider/BGMProvider.apk`
+- `/system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk`
+- `/system/app/ChromeCustomizations/ChromeCustomizations.apk`
+- `/system/app/ClipboardEdge/ClipboardEdge.apk`
+- `/system/app/CocktailQuickTool/CocktailQuickTool.apk`
+- `/system/app/DailyBoard/DailyBoard.apk`
+- `/system/app/DsmsAPK/DsmsAPK.apk`
+- `/system/app/EmergencyLauncher/EmergencyLauncher.apk`
+- `/system/app/Fast/Fast.apk`
+- `/system/app/GalaxyResourceUpdater/GalaxyResourceUpdater.apk`
+- `/system/app/GearManagerStub/GearManagerStub.apk`
+- `/system/app/HandwritingService/HandwritingService.apk`
+- `/system/app/HiyaService/HiyaService.apk`
+- `/system/app/KidsHome_Installer/KidsHome_Installer.apk`
+- `/system/app/LiveDrawing/LiveDrawing.apk`
+- `/system/app/MAPSAgent/MAPSAgent.apk`
+- `/system/app/MdecService/MdecService.apk`
+- `/system/app/MdxKitService/MdxKitService.apk`
+- `/system/app/OCRDataProvider/OCRDataProvider.apk`
+- `/system/app/ParentalCare/ParentalCare.apk`
+- `/system/app/PartnerBookmarksProvider/PartnerBookmarksProvider.apk`
+- `/system/app/PhotoTable/PhotoTable.apk`
+- `/system/app/SafetyInformation/SafetyInformation.apk`
+- `/system/app/SamsungOne/SamsungOne.apk`
+- `/system/app/SamsungPassAutofill_v1/SamsungPassAutofill_v1.apk`
+- `/system/app/SamsungTTS/SamsungTTS.apk`
+- `/system/app/SamsungTTSVoice_en_US_l03/SamsungTTSVoice_en_US_l03.apk`
+- `/system/app/SamsungWeather/SamsungWeather.apk`
+- `/system/app/SketchBook/SketchBook.apk`
+- `/system/app/SLocation/SLocation.apk`
+- `/system/app/SmartCapture/SmartCapture.apk`
+- `/system/app/SmartManager_v6_DeviceSecurity/SmartManager_v6_DeviceSecurity.apk`
+- `/system/app/SmartMirroring/SmartMirroring.apk`
+- `/system/app/SmartSwitchAgent/SmartSwitchAgent.apk`
+- `/system/app/SmartSwitchStub/SmartSwitchStub.apk`
+- `/system/app/SmartTethering/SmartTethering.apk`
+- `/system/app/StickerCenter/StickerCenter.apk`
+- `/system/app/VideoEditorLite_Dream_N/VideoEditorLite_Dream_N.apk`
+- `/system/app/VideoTrimmer/VideoTrimmer.apk`
+- `/system/app/VisionIntelligence3.7/VisionIntelligence3.7.apk`
+- `/system/app/VisualCloudCore/VisualCloudCore.apk`
+- `/system/app/VTCameraSetting/VTCameraSetting.apk`
+- `/system/app/WifiAiService/WifiAiService.apk`
+
+## Included `/system/priv-app/` entries
+- `/system/priv-app/Accessibility/Accessibility.apk`
+- `/system/priv-app/AppUpdateCenter/AppUpdateCenter.apk`
+- `/system/priv-app/AudioMirroring/AudioMirroring.apk`
+- `/system/priv-app/AuthFramework/AuthFramework.apk`
+- `/system/priv-app/AutoDoodle/AutoDoodle.apk`
+- `/system/priv-app/BCService/BCService.apk`
+- `/system/priv-app/BeaconManager/BeaconManager.apk`
+- `/system/priv-app/BudsUniteManager/BudsUniteManager.apk`
+- `/system/priv-app/CallBGProvider/CallBGProvider.apk`
+- `/system/priv-app/CIDManager/CIDManager.apk`
+- `/system/priv-app/CSC/CSC.apk`
+- `/system/priv-app/DesktopModeUiService/DesktopModeUiService.apk`
+- `/system/priv-app/DeviceBasedServiceConsent/DeviceBasedServiceConsent.apk`
+- `/system/priv-app/DeviceQualityAgent36/DeviceQualityAgent36.apk`
+- `/system/priv-app/DigitalWellbeing/DigitalWellbeing.apk`
+- `/system/priv-app/DrmEventapp/DrmEventapp.apk`
+- `/system/priv-app/DualOutFocusViewer_V/DualOutFocusViewer_V.apk`
+- `/system/priv-app/EarphoneTypeC/EarphoneTypeC.apk`
+- `/system/priv-app/EasySetup/EasySetup.apk`
+- `/system/priv-app/Fmm/Fmm.apk`
+- `/system/priv-app/GalleryWidget/GalleryWidget.apk`
+- `/system/priv-app/GameOptimizingService/GameOptimizingService.apk`
+- `/system/priv-app/GameTools_Dream/GameTools_Dream.apk`
+- `/system/priv-app/GlobalPostProcMgr/GlobalPostProcMgr.apk`
+- `/system/priv-app/GpuWatchApp/GpuWatchApp.apk`
+- `/system/priv-app/HashTagService/HashTagService.apk`
+- `/system/priv-app/HdmApk/HdmApk.apk`
+- `/system/priv-app/IAFDManagerService/IAFDManagerService.apk`
+- `/system/priv-app/IntelligentDynamicFpsService/IntelligentDynamicFpsService.apk`
+- `/system/priv-app/IPService/IPService.apk`
+- `/system/priv-app/LinkToWindowsService/LinkToWindowsService.apk`
+- `/system/priv-app/LiveEffectService/LiveEffectService.apk`
+- `/system/priv-app/MCFDeviceSync/MCFDeviceSync.apk`
+- `/system/priv-app/MediaSearch/MediaSearch.apk`
+- `/system/priv-app/MobileWips/MobileWips.apk`
+- `/system/priv-app/MultiSoundSetting/MultiSoundSetting.apk`
+- `/system/priv-app/MyGalaxyService/MyGalaxyService.apk`
+- `/system/priv-app/OMCAgent5/OMCAgent5.apk`
+- `/system/priv-app/OneDrive_Samsung_v3/OneDrive_Samsung_v3.apk`
+- `/system/priv-app/ONS/ONS.apk`
+- `/system/priv-app/PeopleStripe/PeopleStripe.apk`
+- `/system/priv-app/PhotoEditor_AIFull/PhotoEditor_AIFull.apk`
+- `/system/priv-app/PhotoRemasterService/PhotoRemasterService.apk`
+- `/system/priv-app/Routines/Routines.apk`
+- `/system/priv-app/SamsungCloudClient/SamsungCloudClient.apk`
+- `/system/priv-app/SamsungCoreServices-Stub/SamsungCoreServices-Stub.apk`
+- `/system/priv-app/SamsungExperienceService/SamsungExperienceService.apk`
+- `/system/priv-app/SamsungGallery2018/SamsungGallery2018.apk`
+- `/system/priv-app/SamsungGallery2018/SamsungGallery2018.apk.prof`
+- `/system/priv-app/SamsungIntelliVoiceServices/SamsungIntelliVoiceServices.apk`
+- `/system/priv-app/SamsungMultiConnectivity/SamsungMultiConnectivity.apk`
+- `/system/priv-app/SamsungVideoPlayer/SamsungVideoPlayer.apk`
+- `/system/priv-app/SCPMAgent/SCPMAgent.apk`
+- `/system/priv-app/SDMConfig/SDMConfig.apk`
+- `/system/priv-app/SecAppSeparation/SecAppSeparation.apk`
+- `/system/priv-app/sec_camerax_service/sec_camerax_service.apk`
+- `/system/priv-app/ShareLive/ShareLive.apk`
+- `/system/priv-app/SHClient/SHClient.apk`
+- `/system/priv-app/SmartEye/SmartEye.apk`
+- `/system/priv-app/SmartManager_v5/SmartManager_v5.apk`
+- `/system/priv-app/SmartSwitchAssistant/SmartSwitchAssistant.apk`
+- `/system/priv-app/SmartThingsKit/SmartThingsKit.apk`
+- `/system/priv-app/SOAgent76/SOAgent76.apk`
+- `/system/priv-app/StickerFaceARAvatar/StickerFaceARAvatar.apk`
+- `/system/priv-app/StoryService/StoryService.apk`
+- `/system/priv-app/TalkbackSE/TalkbackSE.apk`
+- `/system/priv-app/TaskEdgePanel_v3.2/TaskEdgePanel_v3.2.apk`
+- `/system/priv-app/YourPhone_P1_5/YourPhone_P1_5.apk`
