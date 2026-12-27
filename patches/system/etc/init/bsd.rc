@@ -1,0 +1,11 @@
+on boot
+    # barnswallow Daemon socket
+    mkdir /dev/socket/bsd 0770 system system
+
+# barnswallow daemon stubbed to prevent ISehWidevineKeyProv AIDL spam on nabu
+service bsd /system/bin/true
+    class main
+    user system
+    group system
+    oneshot
+    disabled
