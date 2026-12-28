@@ -5,7 +5,7 @@ These applications were originally extracted from the One UI 8.0 GSI and tracked
 They have been removed from Git history tracking and **baked directly into `system_a.img`** inside the prebuilt package:
 
 - **Package:** `os-oneui-erofs-20261227.zip`
-- **Google Drive ID:** `1xXpvhIFLG9WmJsPGIPZXJq4HqD9oACNE`
+- **Google Drive ID:** `1lh4pQUoGhqKD-jjzV8lSiBoLl_23BCnD`
 - **Target paths inside `system_a.img`:**
   - `/system/app/<AppName>/` (permissions `0755` dir, `0644` files)
   - `/system/priv-app/<AppName>/` (permissions `0755` dir, `0644` files)
