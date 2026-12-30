@@ -1,0 +1,63 @@
+name: Build ROM One UI 9.0 Nabu
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Dọn dẹp ổ cứng máy ảo (Giải phóng ~50GB)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force
+          df -h
+
+      - name: 2. Tải mã nguồn galaxy-nabu
+        uses: actions/checkout@v4
+
+      - name: 3. Cài đặt gói công cụ bổ trợ
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full curl wget python3 erofs-utils android-sdk-libsparse-utils cpio lz4 zstd unzip build-essential cmake ninja-build zlib1g-dev liblz4-dev libzstd-dev uuid-dev clang
+          gh release download -R ssut/payload-dumper-go -p "*linux_amd64.tar.gz"
+          tar -xzf payload-dumper-go_*_linux_amd64.tar.gz payload-dumper-go
+          sudo mv payload-dumper-go /usr/local/bin/
+          sudo chmod +x /usr/local/bin/payload-dumper-go
+          rm -f payload-dumper-go_*_linux_amd64.tar.gz
+          gh repo clone sekaiacg/erofs-utils /tmp/erofs-utils -- --recursive --depth=1
+          CC=clang CXX=clang++ cmake -S /tmp/erofs-utils -B /tmp/erofs-utils/build -G Ninja
+          ninja -C /tmp/erofs-utils/build
+          sudo cp /tmp/erofs-utils/build/src/extract/extract.erofs /usr/local/bin/
+          sudo chmod +x /usr/local/bin/extract.erofs
+          rm -rf /tmp/erofs-utils
+          gh repo clone Rprop/aosp15_partition_tools /tmp/lpmake -- --depth=1
+          sudo cp /tmp/lpmake/linux_glibc_x86_64/lpmake /usr/local/bin/
+          sudo chmod +x /usr/local/bin/lpmake
+          rm -rf /tmp/lpmake
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 4. Chạy lệnh Build ROM của tác giả
+        run: |
+          chmod +x build.sh
+          sed -i 's/-o "$dst_dir"/-o "$EXT_DIR"/g' scripts/unpack-partitions.sh
+          TERM=xterm-256color ./build.sh
+
+      - name: 5. Chia nhỏ file ROM dưới 2GB và tải lên Releases
+        run: |
+          cd out
+          for f in *.zip; do split -b 1900M "$f" "${f}.part"; rm -f "$f"; done
+
+      - name: 6. Đẩy các phần file ROM lên mục Releases
+        uses: softprops/action-gh-release@v2
+        if: success()
+        with:
+          tag_name: v1.0.0-build-${{ github.run_number }}
+          name: One UI 9.0 Nabu (Build #${{ github.run_number }})
+          files: |
+            out/*.zip.part*
+            out/SHA256SUMS
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
