@@ -5,3 +5,6 @@ on boot
     setprop gsm.sim.state ABSENT
     setprop gsm.network.type WIFI
     setprop gsm.current.phone-type 0
+
+on property:sys.boot_completed=1
+    exec - root root -- /system/bin/pm set-user-restriction --user 0 no_config_tethering 1
