@@ -1,0 +1,7 @@
+privapp-permissions-com.osp.app.signin.xml|<permission name="android.permission.SUBSTITUTE_NOTIFICATION_APP_NAME"
+privapp-permissions-com.samsung.android.bixby.agent.xml|<permission name="android.permission.EXECUTE_APP_FUNCTIONS"
+privapp-permissions-com.samsung.android.liveeffectservice.xml|<permission name="com.samsung.cmh.data.READ"
+privapp-permissions-com.samsung.sec.android.application.csc.xml|<permission name="android.permission.MASTER_CLEAR"
+privapp-permissions-com.samsung.sec.android.application.csc.xml|<permission name="android.permission.REBOOT"
+privapp-permissions-com.sec.android.app.myfiles.xml|<permission name="com.samsung.permission.CAPTURE"
+signature-permissions-downloadable.xml|<permission name="com.samsung.android.spayfw.permission.UPDATE_NOTIFICATION"

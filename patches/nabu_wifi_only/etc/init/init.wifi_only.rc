@@ -1,0 +1,7 @@
+on boot
+    setprop ro.radio.noril yes
+    setprop persist.radio.noril yes
+    setprop ro.telephony.default_network 0
+    setprop gsm.sim.state ABSENT
+    setprop gsm.network.type WIFI
+    setprop gsm.current.phone-type 0
