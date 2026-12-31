@@ -46,8 +46,8 @@ jobs:
         run: |
           source config/sources.env
           mkdir -p packages
-          [ -f "packages/${LINEAGE_ZIP_NAME}" ] || gdown --id "${LINEAGE_ZIP_ID}" -O "packages/${LINEAGE_ZIP_NAME}"
-          [ -f "packages/${XGSI_ZIP_NAME}" ] || gdown --id "${XGSI_ZIP_ID}" -O "packages/${XGSI_ZIP_NAME}"
+          [ -f "packages/${LINEAGE_ZIP_NAME}" ] || curl -L -C - "${LINEAGE_ZIP_URL}" -o "packages/${LINEAGE_ZIP_NAME}"
+          [ -f "packages/${XGSI_ZIP_NAME}" ] || curl -L -C - "${XGSI_ZIP_URL}" -o "packages/${XGSI_ZIP_NAME}"
           ls -lh packages/
 
       - name: 5. Chạy lệnh Build ROM của tác giả
